@@ -1,0 +1,13 @@
+{
+  "name": "tech-info-tainment-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tech-Info-tainment API \u2014 Cloud Messenger",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

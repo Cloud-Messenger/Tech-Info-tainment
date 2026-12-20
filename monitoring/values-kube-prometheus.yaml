@@ -1,0 +1,11 @@
+# helm install kube-prometheus-stack prometheus-community/kube-prometheus-stack \
+#   -n monitoring --create-namespace -f monitoring/values-kube-prometheus.yaml
+grafana:
+  adminPassword: "CHANGE_ME_GRAFANA_PASSWORD"
+  service: {type: LoadBalancer}
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    retention: 7d
+alertmanager:
+  enabled: true

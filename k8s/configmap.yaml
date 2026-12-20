@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: app-config, namespace: tech-info-tainment}
+data:
+  DB_HOST: "REPLACE_WITH_RDS_ENDPOINT"   # terraform output rds_endpoint (host only)
+  DB_PORT: "3306"
+  DB_NAME: "techinfotainment"
+  DB_USER: "appuser"
+  PORT: "3000"

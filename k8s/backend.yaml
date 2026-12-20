@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: backend, namespace: tech-info-tainment, labels: {app: backend}}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: backend}}
+  template:
+    metadata: {labels: {app: backend}}
+    spec:
+      containers:
+        - name: backend
+          image: YOUR_DOCKERHUB_USERNAME/tech-info-tainment-backend:latest
+          ports: [{containerPort: 3000}]
+          envFrom:
+            - configMapRef: {name: app-config}
+            - secretRef: {name: app-secret}
+          readinessProbe: {httpGet: {path: /health, port: 3000}, initialDelaySeconds: 5, periodSeconds: 10}
+          livenessProbe:  {httpGet: {path: /health, port: 3000}, initialDelaySeconds: 15, periodSeconds: 20}
+          resources:
+            requests: {cpu: "100m", memory: "128Mi"}
+            limits:   {cpu: "500m", memory: "512Mi"}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: tech-info-tainment
+  labels: {app: backend}
+spec:
+  selector: {app: backend}
+  ports: [{name: http, port: 3000, targetPort: 3000}]

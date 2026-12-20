@@ -1,0 +1,67 @@
+{
+  "title": "Tech-Info-tainment \u2014 Cloud Messenger",
+  "uid": "tech-info-tainment",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Backend UP",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "targets": [
+        {
+          "expr": "up{job=~\".*backend.*\"}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Requests / sec",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "targets": [
+        {
+          "expr": "rate(http_requests_total[1m])"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Requests by route",
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 18,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(http_requests_by_route[1m])"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Backend uptime (s)",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "targets": [
+        {
+          "expr": "process_uptime_seconds"
+        }
+      ]
+    }
+  ]
+}

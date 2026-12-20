@@ -1,0 +1,18 @@
+groups:
+  - name: tech-info-tainment
+    rules:
+      - alert: BackendDown
+        expr: up{job=~".*backend.*"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Backend is DOWN", description: "No metrics from backend for 1m"}
+      - alert: HighRequestRate
+        expr: rate(http_requests_total[5m]) > 50
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "High request rate (>50 req/s)"}
+      - alert: PodCrashLooping
+        expr: rate(kube_pod_container_status_restarts_total[15m]) > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Pod restarting repeatedly"}
